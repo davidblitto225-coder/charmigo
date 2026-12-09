@@ -1,0 +1,6 @@
+{
+  "name": "Charmigo — Officiel | Maïmouna",
+  "description": "Site bio officiel de Charmigo, artiste chanteur ivoirien de musique Maïmouna. Retrouvez tous les liens de streaming sur Spotify, YouTube et TikTok.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
