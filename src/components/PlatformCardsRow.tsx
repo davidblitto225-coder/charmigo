@@ -23,8 +23,6 @@ interface PlatformCardsRowProps {
   onQuickCopy: () => void;
 }
 
-const APPLE_EASE = [0.16, 1, 0.3, 1] as const;
-
 const STREAMING_CARD_STYLES: Partial<
   Record<PlatformId, { bg: string; ctaLabel: string }>
 > = {
@@ -112,32 +110,22 @@ export function PlatformCardsRow({
   return (
     <div className="relative max-w-4xl mx-auto px-5 sm:px-8 pt-6 pb-12 space-y-7">
       {/* 4-Icon Apple Liquid Glass Utility Row (Maïmouna · Contact · Biographie · Copier lien) */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.42, delay: 0.12, ease: APPLE_EASE }}
+      <div
         role="group"
         aria-label="Actions rapides"
         className="grid grid-cols-4 gap-2 sm:gap-5 max-w-xl mx-auto"
       >
-        {quickActions.map((action, index) => (
+        {quickActions.map((action) => (
           <motion.button
             key={action.id}
             type="button"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.36,
-              delay: 0.14 + index * 0.04,
-              ease: APPLE_EASE,
-            }}
             whileHover={{ y: -3, scale: 1.03 }}
             whileTap={{ scale: 0.95 }}
             onClick={action.onClick}
             className="group flex flex-col items-center gap-2 rounded-2xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F77F00] focus-visible:ring-offset-2"
           >
             <span
-              className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl backdrop-blur-2xl flex items-center justify-center transition-colors duration-150 ${getTileStyle(
+              className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl backdrop-blur-sm flex items-center justify-center transition-colors duration-150 ${getTileStyle(
                 action.tone
               )}`}
             >
@@ -148,15 +136,12 @@ export function PlatformCardsRow({
             </span>
           </motion.button>
         ))}
-      </motion.div>
+      </div>
 
       {/* SECTION 1: Plateformes de streaming — CIV Vert (Spotify) & CIV Orange (YouTube) Glass Cards */}
-      <motion.section
+      <section
         id="streaming"
         aria-labelledby="streaming-heading"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.46, delay: 0.2, ease: APPLE_EASE }}
         className="space-y-3.5"
       >
         <h2
@@ -167,7 +152,7 @@ export function PlatformCardsRow({
         </h2>
 
         <div className="grid grid-cols-1 min-[361px]:grid-cols-2 gap-3 sm:gap-5">
-          {streamingPlatforms.map((platform, idx) => {
+          {streamingPlatforms.map((platform) => {
             const style = STREAMING_CARD_STYLES[platform.id] ?? {
               bg: 'bg-[#141715]/95',
               ctaLabel: 'Écouter',
@@ -179,16 +164,9 @@ export function PlatformCardsRow({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${style.ctaLabel} sur ${platform.name} (${platform.handle})`}
-                initial={{ opacity: 0, y: 14, scale: 0.985 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{
-                  duration: 0.42,
-                  delay: 0.24 + idx * 0.06,
-                  ease: APPLE_EASE,
-                }}
                 whileHover={{ y: -4, scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
-                className={`group relative min-h-[158px] sm:min-h-[182px] rounded-3xl overflow-hidden p-4 sm:p-6 flex flex-col justify-between text-white backdrop-blur-2xl border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_18px_40px_-14px_rgba(0,0,0,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F77F00] ${style.bg}`}
+                className={`group relative min-h-[158px] sm:min-h-[182px] rounded-3xl overflow-hidden p-4 sm:p-6 flex flex-col justify-between text-white border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_18px_40px_-14px_rgba(0,0,0,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F77F00] ${style.bg}`}
               >
                 {/* Specular glass reflection sheen on hover */}
                 <span
@@ -222,15 +200,12 @@ export function PlatformCardsRow({
             );
           })}
         </div>
-      </motion.section>
+      </section>
 
       {/* SECTION 2: Réseaux sociaux — Clean Pure White Frosted Apple Glass Social Bar */}
-      <motion.section
+      <section
         id="reseaux"
         aria-labelledby="social-heading"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.46, delay: 0.3, ease: APPLE_EASE }}
         className="space-y-3 pt-1"
       >
         <h2
@@ -251,7 +226,7 @@ export function PlatformCardsRow({
               whileHover={{ y: -2, scale: 1.005 }}
               whileTap={{ scale: 0.985 }}
               transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-              className="group w-full min-h-[64px] px-4 py-3 rounded-3xl bg-white/85 hover:bg-white backdrop-blur-2xl border border-black/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_30px_-12px_rgba(20,23,21,0.1)] flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009E60]"
+              className="group w-full min-h-[64px] px-4 py-3 rounded-3xl bg-white/85 hover:bg-white backdrop-blur-sm border border-black/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_30px_-12px_rgba(20,23,21,0.1)] flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009E60]"
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <span className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
@@ -282,7 +257,7 @@ export function PlatformCardsRow({
             </motion.a>
           ))}
         </div>
-      </motion.section>
+      </section>
     </div>
   );
 }

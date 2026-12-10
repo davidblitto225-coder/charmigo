@@ -80,10 +80,11 @@ export default function App() {
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 overflow-hidden z-0"
-        >
-          <div className="absolute -left-24 top-[54%] w-80 h-80 rounded-full bg-[#F77F00]/16 blur-3xl" />
-          <div className="absolute -right-24 top-[60%] w-96 h-96 rounded-full bg-[#009E60]/16 blur-3xl" />
-        </div>
+          style={{
+            background:
+              'radial-gradient(ellipse 20rem 20rem at 0% 54%, rgba(247,127,0,0.12), transparent 70%), radial-gradient(ellipse 24rem 24rem at 100% 60%, rgba(0,158,96,0.12), transparent 70%)',
+          }}
+        />
 
         <a
           href="#main-content"
